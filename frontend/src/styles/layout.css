@@ -1,0 +1,22 @@
+/* src/styles/layout.css */
+/* Global spacing and 8px grid */
+:root {
+  /* ensure tokens are available */
+}
+
+/* Fade‑in transition for route containers */
+.fade-enter {
+  opacity: 0;
+}
+.fade-enter-active {
+  opacity: 1;
+  transition: var(--transition);
+}
+
+/* Bento grid container */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-3);
+  margin: var(--spacing-3) 0;
+}

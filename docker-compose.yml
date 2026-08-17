@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: budgetbites
+      POSTGRES_USER: budgetbites
+      # Use POSTGRES_PASSWORD env var in production; defaults to localdev for local dev only
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U budgetbites" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      # In production, set DATABASE_URL and SECRET_KEY via real env vars or secrets manager.
+      # Never commit real credentials — these defaults are for local dev only.
+      DATABASE_URL: postgresql+asyncpg://budgetbites:${POSTGRES_PASSWORD:-localdev}@db:5432/budgetbites
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set}
+      SPOONACULAR_API_KEY: ${SPOONACULAR_API_KEY:-}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      # Override CORS_ORIGINS in production with your real frontend domain(s)
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/app
+    command: uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+volumes:
+  pgdata:

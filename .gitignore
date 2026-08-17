@@ -1,0 +1,41 @@
+# ─── Python ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# ─── Node ─────────────────────────────────────────────────────────
+node_modules/
+dist/
+
+# ─── Environment ──────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# ─── IDE ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# ─── Claude Code (local, machine-specific — not shared config) ────
+.claude/settings.local.json
+
+# ─── Docker ───────────────────────────────────────────────────────
+pgdata/
+
+# ─── Testing ─────────────────────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
+
+# ─── Misc ─────────────────────────────────────────────────────────
+.pip-cache/

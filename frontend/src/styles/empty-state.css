@@ -1,0 +1,24 @@
+/* src/styles/empty-state.css */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-5);
+  color: var(--neutral-mid);
+}
+
+.empty-state .icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--spacing-3);
+  color: var(--accent);
+}
+
+.empty-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: var(--spacing-2) 0;
+  color: var(--neutral-dark);
+}
+
+.empty-state p {
+  margin-bottom: var(--spacing-3);
+}

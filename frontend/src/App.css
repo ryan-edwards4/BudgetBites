@@ -1,0 +1,38 @@
+/* src/App.css */
+@import './styles/tokens.css';
+@import './styles/typography.css';
+@import './styles/layout.css';
+@import './styles/card.css';
+@import './styles/button.css';
+@import './styles/empty-state.css';
+@import './styles/icon.css';
+@import './styles/toast.css';
+
+/* Global reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font: 16px/1.5 var(--font-body);
+  background: var(--neutral-light);
+  color: var(--text-primary);
+  transition: background-color 200ms ease, color 200ms ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Form controls don't inherit font-family from the body by default in any
+   browser — without this, every button/input/select in the app silently
+   falls back to the OS UI font instead of the design's body typeface. */
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Route container */
+.route-container {
+  padding: var(--spacing-3);
+  flex: 1;
+}

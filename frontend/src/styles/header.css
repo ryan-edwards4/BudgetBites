@@ -1,0 +1,31 @@
+/* src/styles/header.css */
+.header {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 0 var(--spacing-3);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.header .logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--neutral-dark);
+  margin-right: auto;
+}
+
+.header .avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--neutral-mid);
+  background: var(--neutral-light);
+}
+
+.header .avatar.logged-in {
+  border-color: var(--accent);
+}
+

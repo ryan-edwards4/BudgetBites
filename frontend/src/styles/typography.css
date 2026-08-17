@@ -1,0 +1,23 @@
+/* src/styles/typography.css */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* Base font sizes */
+html {
+  font-size: 16px; /* base */
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--neutral-dark);
+  margin: 0;
+}
+
+/* Body text and data */
+p, li, td, th, .data-text {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--neutral-mid);
+  margin: 0;
+}

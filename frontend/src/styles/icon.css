@@ -1,0 +1,5 @@
+/* src/styles/icon.css */
+.icon {
+  color: var(--accent);
+  stroke-width: 1.5;
+}

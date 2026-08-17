@@ -1,0 +1,44 @@
+[project]
+name = "budgetbites"
+version = "0.1.0"
+description = "A budget recipe and meal preparation app"
+authors = [
+    {name = "Ryan"}
+]
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "fastapi (>=0.139.2,<0.140.0)",
+    "uvicorn[standard] (>=0.51.0,<0.52.0)",
+    "sqlalchemy[asyncio] (>=2.0.51,<3.0.0)",
+    "asyncpg (>=0.31.0,<0.32.0)",
+    "pydantic (>=2.13.4,<3.0.0)",
+    "alembic (>=1.18.5,<2.0.0)",
+    "python-jose[cryptography] (>=3.5.0,<4.0.0)",
+    "passlib[bcrypt] (>=1.7.4,<2.0.0)",
+    "bcrypt (>=3.2.0,<4.0.0)",
+    "requests (>=2.34.2,<3.0.0)",
+    "pydantic-settings (>=2.14.2,<3.0.0)",
+    "greenlet (>=3.5.3,<4.0.0)",
+    "email-validator (>=2.3.0,<3.0.0)",
+    "python-multipart (>=0.0.32,<0.0.33)",
+    "ortools (>=9.15.6755,<10.0.0)",
+    "slowapi (>=0.1.10,<0.2.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+pytest-asyncio = "^0.23.0"
+httpx = "^0.28.1"
+psycopg2-binary = "^2.9"
+
+[tool.poetry]
+package-mode = false
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
